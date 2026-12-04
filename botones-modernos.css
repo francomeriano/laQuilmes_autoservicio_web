@@ -1,0 +1,105 @@
+/* =====================================================
+   BOTONES MODERNOS — LA QUILMES
+   Pegar al FINAL de tu styles.css original.
+   No cambia ningún color: solo forma, sombra y animación.
+   ===================================================== */
+
+/* Base común: transición suave y efecto al presionar */
+.add-btn, .qty-btn, .cat-btn, .subcat-btn, .preset-btn, .cart-trigger,
+.info-trigger, .mobile-cart-btn, .wpp-btn, .copy-btn, .clear-cart-btn,
+.remove-item-btn, .quadrant-btn, .radio-card, .map-external-link,
+.info-action-btn, .ig-action-btn, .close-btn {
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .18s ease,
+              background-color .18s ease, color .18s ease, border-color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.add-btn:active, .qty-btn:active, .cat-btn:active, .subcat-btn:active,
+.preset-btn:active, .cart-trigger:active, .info-trigger:active,
+.mobile-cart-btn:active, .wpp-btn:active:not(:disabled), .copy-btn:active,
+.clear-cart-btn:active, .remove-item-btn:active, .quadrant-btn:active,
+.map-external-link:active, .info-action-btn:active, .ig-action-btn:active {
+  transform: scale(.96);
+}
+
+/* Anillo de foco visible al navegar con teclado */
+.add-btn:focus-visible, .qty-btn:focus-visible, .cat-btn:focus-visible,
+.subcat-btn:focus-visible, .preset-btn:focus-visible, .cart-trigger:focus-visible,
+.info-trigger:focus-visible, .wpp-btn:focus-visible, .copy-btn:focus-visible,
+.quadrant-btn:focus-visible, .close-btn:focus-visible {
+  outline: 3px solid rgba(0, 149, 217, .55);
+  outline-offset: 2px;
+}
+
+/* Agregar: píldora con sombra del mismo azul */
+.add-btn {
+  border-radius: 999px;
+  padding: 9px 18px;
+  box-shadow: 0 4px 12px -3px rgba(0, 114, 188, .55);
+}
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -4px rgba(0, 78, 146, .55);
+}
+
+/* Control de cantidad: cápsula con botones circulares */
+.qty-controls { border-radius: 999px; padding: 3px; }
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .14);
+}
+.qty-btn:hover { transform: scale(1.08); box-shadow: 0 4px 10px rgba(15, 23, 42, .2); }
+
+/* Categorías, subfiltros y atajos de peso: píldoras */
+.cat-btn { padding: 8px 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, .06); }
+.cat-btn:hover { transform: translateY(-1px); }
+.cat-btn.active { box-shadow: 0 5px 12px -3px rgba(0, 114, 188, .55); }
+.subcat-btn.active { box-shadow: 0 4px 10px -3px rgba(0, 78, 146, .5); }
+.preset-btn { border-radius: 999px; padding: 5px 8px; }
+.preset-btn.active { box-shadow: 0 3px 8px -2px rgba(0, 114, 188, .5); }
+
+/* Header */
+.info-trigger:hover { transform: translateY(-2px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .4), 0 8px 16px rgba(0, 35, 70, .25); }
+.cart-trigger { box-shadow: 0 4px 14px rgba(0, 35, 70, .25); }
+.cart-trigger:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 35, 70, .3); }
+
+/* Barra flotante del carrito en celular */
+.mobile-cart-btn { padding: 11px 20px; gap: 14px; box-shadow: inset 0 1px 1px rgba(255, 255, 255, .35), 0 10px 24px -6px rgba(0, 35, 70, .45); }
+
+/* Botones del carrito */
+.wpp-btn {
+  border-radius: 999px;
+  padding: 15px;
+  box-shadow: 0 8px 20px -6px rgba(37, 211, 102, .65);
+}
+.wpp-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px -6px rgba(37, 211, 102, .7); }
+.wpp-btn:disabled { box-shadow: none; }
+.copy-btn { border-radius: 999px; padding: 7px 14px; }
+.clear-cart-btn { padding: 5px 12px; }
+.remove-item-btn { border-radius: 50%; }
+.remove-item-btn:hover { transform: scale(1.1); }
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+}
+.close-btn:hover { background: rgba(255, 255, 255, .18); }
+
+/* Opciones de entrega y cuadrantes de info */
+.radio-card, .quadrant-btn { border-radius: 14px; }
+.radio-card:hover, .quadrant-btn:hover { transform: translateY(-1px); }
+.quadrant-btn.active { box-shadow: 0 6px 14px -4px rgba(0, 78, 146, .3); }
+
+/* Botones de enlace del modal */
+.map-external-link, .info-action-btn, .ig-action-btn { border-radius: 999px; padding: 12px 16px; }
+.map-external-link:hover, .info-action-btn:hover, .ig-action-btn:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .add-btn, .qty-btn, .cat-btn, .subcat-btn, .preset-btn, .cart-trigger,
+  .info-trigger, .mobile-cart-btn, .wpp-btn, .copy-btn, .clear-cart-btn,
+  .remove-item-btn, .quadrant-btn, .radio-card, .map-external-link,
+  .info-action-btn, .ig-action-btn, .close-btn { transition: none; }
+}
