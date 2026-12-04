@@ -1031,18 +1031,26 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   width: 100%;
-  padding: 11px 14px;
+  padding: 11px 12px;
   border-radius: 10px;
   background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   text-decoration: none;
   margin-top: 8px;
   box-shadow: 0 4px 12px rgba(220, 39, 67, 0.25);
   transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.ig-action-btn svg {
+  flex-shrink: 0;
+}
+
+.ig-action-btn span {
+  white-space: nowrap;
 }
 
 .ig-action-btn:hover {
@@ -1204,6 +1212,12 @@ body {
   .cart-trigger {
     padding: 7px 10px;
     font-size: 0.85rem;
+  }
+
+  .ig-action-btn {
+    padding: 10px 10px;
+    font-size: 0.78rem;
+    gap: 6px;
   }
 
   .products-grid,
