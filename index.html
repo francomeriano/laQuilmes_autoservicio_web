@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LA QUILMES Autoservicio | Pedidos Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Encabezado con estética del segundo logo -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="brand">
+        <div class="logo-badge" aria-hidden="true">
+          <div class="logo-ring">
+            <span class="logo-title">LA QUILMES</span>
+            <span class="logo-subtitle">Autoservicio</span>
+            <svg class="logo-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="20" r="1.5"></circle>
+              <circle cx="18" cy="20" r="1.5"></circle>
+              <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 7H6"></path>
+              <path d="M10 7V5a3 3 0 0 1 6 0v2"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="brand-info">
+          <h1>LA QUILMES</h1>
+          <p class="tagline">Autoservicio • Sarmiento 1151</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="open-info-btn" class="info-trigger" aria-label="Información del local">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span class="info-trigger-text">Info del local</span>
+        </button>
+
+        <button id="open-cart-btn" class="cart-trigger" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-trigger-text">Mi Pedido</span>
+          <span id="cart-count" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de búsqueda y categorías -->
+  <section class="controls-section">
+    <div class="container">
+      <div id="store-status-banner" class="status-banner hidden" role="status"></div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Buscar bebidas, rotisería, fiambres, almacén..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div id="categories-bar" class="categories-bar">
+        <button class="cat-btn active" data-category="Todos">🛒 Todos</button>
+        <button class="cat-btn" data-category="Milanesas">⭐ Milanesas</button>
+        <button class="cat-btn" data-category="Rotisería">🍗 Rotisería</button>
+        <button class="cat-btn" data-category="Fiambres">🧀 Fiambres</button>
+        <button class="cat-btn" data-category="Bebidas">🥤 Bebidas</button>
+        <button class="cat-btn" data-category="Almacén">🥫 Almacén</button>
+        <button class="cat-btn" data-category="Lácteos">🥛 Lácteos</button>
+        <button class="cat-btn" data-category="Panificados">🥖 Panificados</button>
+        <button class="cat-btn" data-category="Kiosco">🍬 Kiosco</button>
+        <button class="cat-btn" data-category="Limpieza">🧼 Limpieza</button>
+      </div>
+
+      <div id="drinks-subfilters" class="drinks-subfilters hidden" aria-label="Filtros de bebidas">
+        <div id="drinks-group-bar" class="subfilter-row">
+          <button type="button" class="subcat-btn active" data-group="Todos">Todas las bebidas</button>
+          <button type="button" class="subcat-btn" data-group="Con alcohol">🍺 Con alcohol</button>
+          <button type="button" class="subcat-btn" data-group="Sin alcohol">🥤 Sin alcohol</button>
+        </div>
+        <div id="drinks-type-bar" class="subfilter-row hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grilla de productos -->
+  <main class="container main-content">
+    <div id="specialty-banner-container"></div>
+    <div id="products-grid" class="products-grid"></div>
+    <div id="empty-state" class="empty-state hidden">
+      <p>No encontramos productos que coincidan con tu búsqueda.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 <strong>LA QUILMES Autoservicio</strong> • Todos los derechos reservados</p>
+      <small>Sarmiento 1151, Concepción del Uruguay, Entre Ríos</small>
+    </div>
+  </footer>
+
+  <!-- Botón flotante móvil -->
+  <div id="mobile-bar" class="mobile-bar hidden">
+    <button id="mobile-open-cart" class="mobile-cart-btn">
+      <span>Ver carrito (<span id="mobile-count">0</span>)</span>
+      <strong id="mobile-total">$0</strong>
+    </button>
+  </div>
+
+  <!-- Modal Info del local por cuadrantes -->
+  <div id="info-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-box info-modal-box">
+      <div class="modal-header">
+        <h2 id="info-modal-title">Info del local</h2>
+        <button id="close-info-btn" class="close-btn" aria-label="Cerrar información">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="info-quadrants" role="tablist" aria-label="Secciones de información">
+          <button type="button" class="quadrant-btn active" data-tab="ubicacion">
+            <span class="quadrant-icon">📍</span>
+            <span>Ubicación</span>
+          </button>
+          <button type="button" class="quadrant-btn" data-tab="contacto">
+            <span class="quadrant-icon">💬</span>
+            <span>Contacto</span>
+          </button>
+          <button type="button" class="quadrant-btn" data-tab="como-comprar">
+            <span class="quadrant-icon">🛒</span>
+            <span>Cómo comprar</span>
+          </button>
+          <button type="button" class="quadrant-btn" data-tab="quienes-somos">
+            <span class="quadrant-icon">🏪</span>
+            <span>Quiénes somos</span>
+          </button>
+          <button type="button" class="quadrant-btn quadrant-wide" data-tab="horarios-pagos">
+            <span class="quadrant-icon">🕒</span>
+            <span>Horarios y pagos</span>
+          </button>
+        </div>
+
+        <div class="info-panel-container">
+          <div class="info-panel active" data-panel="ubicacion">
+            <h3>Sarmiento 1151, Concepción del Uruguay</h3>
+            <p>Entre Ríos • Retiro en local o envío a domicilio.</p>
+            <div class="map-wrapper">
+              <iframe
+                title="Mapa de LA QUILMES Autoservicio en Sarmiento 1151"
+                src="https://maps.google.com/maps?q=Sarmiento%201151%2C%20Concepci%C3%B3n%20del%20Uruguay%2C%20Entre%20R%C3%ADos&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <a
+              class="map-external-link"
+              href="https://www.google.com/maps/search/?api=1&query=Sarmiento+1151%2C+Concepci%C3%B3n+del+Uruguay%2C+Entre+R%C3%ADos"
+              target="_blank"
+              rel="noopener noreferrer">
+              Abrir en Google Maps
+            </a>
+          </div>
+
+          <div class="info-panel hidden" data-panel="contacto">
+            <h3>Contacto directo</h3>
+            <p>Consultá disponibilidad, pedidos especiales o envíos en la zona.</p>
+            <div class="info-detail-card">
+              <strong>Dirección:</strong> Sarmiento 1151, Concepción del Uruguay
+            </div>
+            <a
+              id="info-wpp-link"
+              class="info-action-btn"
+              href="https://wa.me/5493442419141"
+              target="_blank"
+              rel="noopener noreferrer">
+              Escribir por WhatsApp
+            </a>
+            <a
+              id="info-ig-link"
+              class="ig-action-btn"
+              href="https://www.instagram.com/autoserviciolaquilmes/"
+              target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram • @autoserviciolaquilmes</span>
+            </a>
+          </div>
+
+          <div class="info-panel hidden" data-panel="como-comprar">
+            <h3>Cómo hacer tu pedido</h3>
+            <ol class="info-steps">
+              <li>Buscá o filtrá por categoría; en productos por kilo podés sumar de a <strong>100 g</strong> o usar los atajos (<strong>250g</strong>, <strong>500g</strong>, <strong>1kg</strong>).</li>
+              <li>Abrí <strong>Mi Pedido</strong>, agregá notas si querés, completá tu nombre y elegí <strong>Retiro en local</strong> o <strong>Envío</strong>.</li>
+              <li>Tocá enviar por WhatsApp para confirmar stock, demora y pago.</li>
+            </ol>
+          </div>
+
+          <div class="info-panel hidden" data-panel="quienes-somos">
+            <h3>LA QUILMES Autoservicio</h3>
+            <p>
+              Somos tu autoservicio de barrio en <strong>Sarmiento 1151</strong>. Todos los días preparamos
+              <strong>milanesas caseras de carne y pollo elaboradas en el día</strong>, además de tener rotisería,
+              fiambres, bebidas frías, almacén, lácteos, panificados, kiosco y limpieza.
+            </p>
+          </div>
+
+          <div class="info-panel hidden" data-panel="horarios-pagos">
+            <h3>Horarios y formas de pago</h3>
+            <div class="info-detail-card">
+              <strong>Atención:</strong> <span id="info-horarios-text">Lun a Vie de 8:00 a 13:00 y de 17:30 a 21:00 • Sáb y Dom por la mañana</span>
+            </div>
+            <div class="info-detail-card">
+              <strong>Pagos:</strong> Efectivo y transferencia; tarjeta de débito/crédito disponible en el local.
+            </div>
+            <div class="alias-box">
+              <div>
+                <small>Alias / CBU transferencia</small>
+                <strong id="info-alias-text">laquilmesvi</strong>
+              </div>
+              <button type="button" id="copy-alias-btn" class="copy-btn">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer lateral del carrito -->
+  <div id="cart-overlay" class="overlay hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Tu Pedido</h2>
+      <div class="drawer-header-actions">
+        <button type="button" id="clear-cart-btn" class="clear-cart-btn hidden">Vaciar</button>
+        <button id="close-cart-btn" class="close-btn" aria-label="Cerrar carrito">&times;</button>
+      </div>
+    </div>
+
+    <div class="drawer-scroll-content">
+      <div id="cart-items" class="drawer-body"></div>
+
+      <div class="drawer-footer">
+        <!-- Modalidad de entrega -->
+        <div class="delivery-section">
+          <label class="section-label">Modalidad de entrega</label>
+          <div class="delivery-options">
+            <label class="radio-card">
+              <input type="radio" name="delivery-type" value="retiro" checked />
+              <span>🏪 Retiro en local<br /><small>Sarmiento 1151</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="delivery-type" value="envio" />
+              <span>🛵 Envío a domicilio<br /><small>Coordinar por WPP</small></span>
+            </label>
+          </div>
+
+          <div id="address-group" class="input-group hidden">
+            <label for="customer-address">Dirección de entrega *</label>
+            <input
+              type="text"
+              id="customer-address"
+              placeholder="Calle, número, piso/depto y referencias"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="customer-name">Tu nombre *</label>
+            <input type="text" id="customer-name" placeholder="Ej: Juan Pérez" />
+          </div>
+
+          <div class="input-group">
+            <label for="payment-method">Forma de pago</label>
+            <select id="payment-method">
+              <option value="Efectivo">Efectivo</option>
+              <option value="Transferencia / Mercado Pago">Transferencia / Mercado Pago</option>
+              <option id="card-option" value="Débito / Crédito">Débito / Crédito (solo en local)</option>
+            </select>
+          </div>
+
+          <div id="transfer-alias-helper" class="alias-box hidden">
+            <div>
+              <small>Alias para transferir</small>
+              <strong id="cart-alias-text">laquilmesvi</strong>
+            </div>
+            <button type="button" id="copy-alias-cart-btn" class="copy-btn">Copiar</button>
+          </div>
+
+          <div class="input-group">
+            <label for="order-notes">Aclaraciones o notas (opcional)</label>
+            <input
+              type="text"
+              id="order-notes"
+              placeholder="Ej: milanesas bien finas, tocar timbre..."
+            />
+          </div>
+        </div>
+
+        <div class="total-row">
+          <span>Total estimado</span>
+          <strong id="cart-total">$0</strong>
+        </div>
+
+        <button id="send-wpp-btn" class="wpp-btn" disabled>
+          Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
