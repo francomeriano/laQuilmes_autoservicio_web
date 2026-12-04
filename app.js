@@ -316,7 +316,7 @@ function crearAtajosPeso(prod, cantidad) {
           (a) =>
             `<button type="button" class="preset-btn ${
               cantidad === a.gramos ? "active" : ""
-            }" onclick="establecerCantidad(${prod.id}, ${a.gramos})">${a.label}</button>`
+            }" data-grams="${a.gramos}" onclick="establecerCantidad(${prod.id}, ${a.gramos})">${a.label}</button>`
         )
         .join("")}
     </div>
@@ -355,7 +355,7 @@ function crearTarjetaHTML(prod, cantidad, esEspecialidad = false) {
       : prod.categoria;
 
   return `
-    <article class="product-card">
+    <article class="product-card" data-product-id="${prod.id}">
       <div>
         ${imagenHTML}
         <span class="product-cat">${etiquetaCat}</span>
@@ -366,11 +366,31 @@ function crearTarjetaHTML(prod, cantidad, esEspecialidad = false) {
         ${crearAtajosPeso(prod, cantidad)}
         <div class="product-footer">
           <span class="product-price">${etiquetaPrecio}</span>
-          ${crearControlesTarjeta(prod, cantidad)}
+          <div class="card-controls-slot">${crearControlesTarjeta(prod, cantidad)}</div>
         </div>
       </div>
     </article>
   `;
+}
+
+function actualizarControlesProductoEnCatalogo(id) {
+  const prod = PRODUCTOS.find((p) => p.id === Number(id));
+  if (!prod) return;
+  const cantidad = carrito[prod.id] || 0;
+
+  document
+    .querySelectorAll(`.product-card[data-product-id="${prod.id}"]`)
+    .forEach((card) => {
+      const slot = card.querySelector(".card-controls-slot");
+      if (slot) {
+        slot.innerHTML = crearControlesTarjeta(prod, cantidad);
+      }
+      if (prod.esPorKilo) {
+        card.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.classList.toggle("active", cantidad === Number(btn.dataset.grams));
+        });
+      }
+    });
 }
 
 function crearSeccionBebidasHTML(titulo, etiquetaGrupo, productosLista) {
@@ -512,7 +532,7 @@ function cambiarCantidad(id, delta) {
   }
 
   guardarCarritoEnStorage();
-  renderizarProductos();
+  actualizarControlesProductoEnCatalogo(id);
   actualizarCarritoUI();
 }
 
@@ -524,7 +544,7 @@ function establecerCantidad(id, gramos) {
   }
 
   guardarCarritoEnStorage();
-  renderizarProductos();
+  actualizarControlesProductoEnCatalogo(id);
   actualizarCarritoUI();
 }
 
@@ -534,18 +554,19 @@ function eliminarProductoDelCarrito(id) {
 
   delete carrito[idNum];
   guardarCarritoEnStorage();
-  renderizarProductos();
+  actualizarControlesProductoEnCatalogo(idNum);
   actualizarCarritoUI();
 }
 
 function vaciarCarrito() {
-  if (Object.keys(carrito).length === 0) return;
+  const idsPrevios = Object.keys(carrito);
+  if (idsPrevios.length === 0) return;
 
   carrito = {};
   try {
     localStorage.removeItem(STORAGE_KEY_CARRITO);
   } catch {}
-  renderizarProductos();
+  idsPrevios.forEach((idStr) => actualizarControlesProductoEnCatalogo(Number(idStr)));
   actualizarCarritoUI();
 }
 
@@ -667,12 +688,13 @@ function enviarPedidoWhatsApp() {
   window.open(url, "_blank");
 
   // Vaciar carrito y limpiar la vista después de disparar WhatsApp
+  const idsPrevios = Object.keys(carrito);
   carrito = {};
   try {
     localStorage.removeItem(STORAGE_KEY_CARRITO);
   } catch {}
   if (orderNotesInput) orderNotesInput.value = "";
-  renderizarProductos();
+  idsPrevios.forEach((idStr) => actualizarControlesProductoEnCatalogo(Number(idStr)));
   actualizarCarritoUI();
   cerrarCarrito();
 }
