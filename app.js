@@ -134,6 +134,7 @@ async function cargarProductosDesdeSheet() {
 let carrito = cargarCarritoDesdeStorage();
 let categoriaActiva = "Todos";
 let textoBusqueda = "";
+let ordenPrecio = "default";
 let grupoBebidaActiva = "Todos";
 let subcategoriaBebidaActiva = "Todos";
 
@@ -141,6 +142,7 @@ const productsGrid = document.getElementById("products-grid");
 const specialtyBannerContainer = document.getElementById("specialty-banner-container");
 const emptyState = document.getElementById("empty-state");
 const searchInput = document.getElementById("search-input");
+const sortSelect = document.getElementById("sort-select");
 const categoriesBar = document.getElementById("categories-bar");
 const statusBanner = document.getElementById("store-status-banner");
 
@@ -210,6 +212,17 @@ const formatoPrecio = (valor) =>
     currency: "ARS",
     maximumFractionDigits: 0
   }).format(valor);
+
+function ordenarProductosPorPrecio(lista) {
+  const copia = [...lista];
+  if (ordenPrecio === "price-asc") {
+    return copia.sort((a, b) => a.precio - b.precio || a.orden - b.orden);
+  }
+  if (ordenPrecio === "price-desc") {
+    return copia.sort((a, b) => b.precio - a.precio || a.orden - b.orden);
+  }
+  return copia.sort((a, b) => a.orden - b.orden);
+}
 
 function obtenerPaso(prod) {
   return prod.esPorKilo ? 100 : 1;
@@ -417,7 +430,7 @@ function renderizarEspecialidades() {
     return;
   }
 
-  const especiales = PRODUCTOS.filter((p) => p.especialidad);
+  const especiales = ordenarProductosPorPrecio(PRODUCTOS.filter((p) => p.especialidad));
   if (especiales.length === 0) {
     specialtyBannerContainer.innerHTML = "";
     return;
@@ -445,27 +458,29 @@ function renderizarProductos() {
 
   const esBebidas = normalizarTexto(categoriaActiva) === "bebidas";
 
-  const filtrados = PRODUCTOS.filter((prod) => {
-    const coincideCat =
-      categoriaActiva === "Todos" ||
-      normalizarTexto(prod.categoria) === normalizarTexto(categoriaActiva);
+  const filtrados = ordenarProductosPorPrecio(
+    PRODUCTOS.filter((prod) => {
+      const coincideCat =
+        categoriaActiva === "Todos" ||
+        normalizarTexto(prod.categoria) === normalizarTexto(categoriaActiva);
 
-    const coincideGrupo =
-      !esBebidas ||
-      grupoBebidaActiva === "Todos" ||
-      prod.grupoBebida === grupoBebidaActiva;
+      const coincideGrupo =
+        !esBebidas ||
+        grupoBebidaActiva === "Todos" ||
+        prod.grupoBebida === grupoBebidaActiva;
 
-    const coincideSubcat =
-      !esBebidas ||
-      subcategoriaBebidaActiva === "Todos" ||
-      normalizarTexto(prod.subcategoria) === normalizarTexto(subcategoriaBebidaActiva);
+      const coincideSubcat =
+        !esBebidas ||
+        subcategoriaBebidaActiva === "Todos" ||
+        normalizarTexto(prod.subcategoria) === normalizarTexto(subcategoriaBebidaActiva);
 
-    const coincideTexto =
-      prod.nombre.toLowerCase().includes(textoBusqueda) ||
-      prod.desc.toLowerCase().includes(textoBusqueda);
+      const coincideTexto =
+        prod.nombre.toLowerCase().includes(textoBusqueda) ||
+        prod.desc.toLowerCase().includes(textoBusqueda);
 
-    return coincideCat && coincideGrupo && coincideSubcat && coincideTexto;
-  });
+      return coincideCat && coincideGrupo && coincideSubcat && coincideTexto;
+    })
+  );
 
   productsGrid.innerHTML = "";
 
@@ -498,8 +513,8 @@ function renderizarProductos() {
       ];
 
       tipos.forEach((tipo) => {
-        const itemsDelTipo = itemsDelGrupo.filter(
-          (p) => (p.subcategoria || "Otras bebidas") === tipo
+        const itemsDelTipo = ordenarProductosPorPrecio(
+          itemsDelGrupo.filter((p) => (p.subcategoria || "Otras bebidas") === tipo)
         );
         const etiqueta = key ? `${icono} ${key}` : "";
         htmlSecciones += crearSeccionBebidasHTML(tipo, etiqueta, itemsDelTipo);
@@ -704,6 +719,11 @@ function enviarPedidoWhatsApp() {
 // ==========================================
 searchInput.addEventListener("input", (e) => {
   textoBusqueda = e.target.value.toLowerCase().trim();
+  renderizarProductos();
+});
+
+sortSelect?.addEventListener("change", (e) => {
+  ordenPrecio = e.target.value;
   renderizarProductos();
 });
 
